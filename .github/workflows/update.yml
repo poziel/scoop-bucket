@@ -1,0 +1,33 @@
+name: Update bucket
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-bucket
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check stable releases and verify downloads
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./bin/checkver.ps1 -Update
+      - name: Publish changed manifests
+        shell: pwsh
+        run: |
+          if (!(git status --porcelain -- bucket)) { exit 0 }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- bucket
+          git commit -m "Update Scoop manifests"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git push

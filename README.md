@@ -1,0 +1,38 @@
+# Pøziel’s Scoop bucket
+
+Portable Windows x64 apps for [Scoop](https://scoop.sh). Each app gets a Start Menu shortcut.
+
+```powershell
+scoop bucket add poziel https://github.com/poziel/scoop-bucket
+scoop install poziel/prism-download-manager poziel/hatchzip poziel/sonora poziel/argus
+```
+
+| App | Commands | Notes |
+| --- | --- | --- |
+| [Prism Download Manager](https://github.com/FortoGraphy/prism-download-manager) | `prism` | Requires Edge WebView2. Scoop preserves the portable data folder. |
+| [HatchZip](https://github.com/xevrion/hatchzip) | `hatchzip-gui`, `hatchzip`, `hz` | The shortcut launches the GUI. Both CLI commands use the bundled extractor. |
+| [Sonora](https://github.com/sonorahq/sonora) | `sonora` | Standalone music streaming client. |
+| [Argus](https://github.com/Ray-lea/Argus) | `argus` | Standalone Windows task manager. |
+
+## Update installed apps
+
+Close the apps first. Use Scoop for upgrades to keep the installed files in sync with the manifests.
+
+```powershell
+scoop update
+scoop update *
+```
+
+## Maintain the bucket
+
+The **Update bucket** GitHub Actions workflow checks stable releases every six hours and can also run manually. It needs permission to push to the default branch. It uses the built-in GitHub token. The workflow updates manifests only. Running Scoop on your PC installs the updates.
+
+Run these commands from the repository root in PowerShell 7.2 or newer.
+
+```powershell
+./bin/checkver.ps1           # Compare versions and release metadata
+./bin/checkver.ps1 -Verify   # Also download and check all latest assets
+./bin/checkver.ps1 -Update   # Verify and write newer versions
+```
+
+The script expects GitHub homepages, stable vX.Y.Z tags and a single x64 asset per app. It compares each new download with GitHub’s SHA256 digest and checks ZIP launch targets before writing a manifest. If an asset disappears, its checksum changes at the same version or a check fails, the workflow stops before committing. Review the failed run and adjust the relevant manifest before rerunning.

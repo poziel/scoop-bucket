@@ -1,0 +1,58 @@
+#requires -Version 7.2
+[CmdletBinding()]
+param([switch]$Update, [switch]$Verify)
+
+$ErrorActionPreference = 'Stop'
+$headers = @{ Accept = 'application/vnd.github+json' }
+if ($env:GITHUB_TOKEN) { $headers.Authorization = "Bearer $env:GITHUB_TOKEN" }
+
+foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
+    $manifest = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json -AsHashtable
+    $repo = $manifest.homepage -replace '^https://github.com/', ''
+    if ($repo -notmatch '^[\w.-]+/[\w.-]+$') { throw "Invalid repository $repo" }
+    $release = Invoke-RestMethod "https://api.github.com/repos/$repo/releases/latest" -Headers $headers
+    if ($release.tag_name -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Unexpected tag for $repo" }
+    $version = $Matches[1]
+    $changed = [version]$version -gt [version]$manifest.version
+    Write-Host "$repo $($manifest.version) -> $version"
+    if ([version]$version -lt [version]$manifest.version) { throw "Refusing downgrade for $repo" }
+
+    $url = $manifest.autoupdate.architecture.'64bit'.url.Replace('$version', $version)
+    $download = $url.Split('#')[0]
+    $assets = @($release.assets | Where-Object browser_download_url -CEQ $download)
+    if ($assets.Count -ne 1 -or $assets[0].digest -notmatch '^sha256:([a-f0-9]{64})$') {
+        throw "Missing asset or SHA256 for $download"
+    }
+    $hash = $Matches[1]
+    $entry = $manifest.architecture.'64bit'
+    if (!$changed -and ($entry.hash -ne $hash -or $entry.url -cne $url)) {
+        throw "Release changed at the same version for $repo. Review manually."
+    }
+    if (!$Verify -and !($changed -and $Update)) { continue }
+
+    $temp = New-TemporaryFile
+    try {
+        Invoke-WebRequest $download -OutFile $temp.FullName
+        if ((Get-FileHash $temp.FullName).Hash -ne $hash) { throw "Checksum mismatch for $repo" }
+        if ($download.EndsWith('.zip')) {
+            $zip = [IO.Compression.ZipFile]::OpenRead($temp.FullName)
+            try {
+                $targets = @($manifest.shortcuts | ForEach-Object { $_[0] })
+                foreach ($bin in $manifest.bin) {
+                    $targets += ($bin -is [string] ? $bin : $bin[0])
+                }
+                if ($manifest.persist -eq 'data') { $targets += 'portable.txt' }
+                foreach ($target in $targets) {
+                    if (!$zip.GetEntry($target)) { throw "Missing $target in $download" }
+                }
+            } finally { $zip.Dispose() }
+        }
+    } finally { Remove-Item -LiteralPath $temp.FullName }
+
+    if ($changed -and $Update) {
+        $manifest.version = $version
+        $entry.url = $url
+        $entry.hash = $hash
+        $manifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $file.FullName -Encoding utf8NoBOM
+    }
+}
