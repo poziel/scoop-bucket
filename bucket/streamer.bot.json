@@ -1,0 +1,41 @@
+{
+  "version": "1.0.7",
+  "description": "Automate live stream actions, chat commands and integrations.",
+  "homepage": "https://streamer.bot",
+  "license": "Freeware",
+  "architecture": {
+    "64bit": {
+      "url": "https://streamer.bot/api/releases/streamer.bot/1.0.7/download#/Streamer.bot-x64-1.0.7.zip",
+      "hash": "47a4e56f7a8a3e5f09ec16a5ba14c50e034dd98d67d2dc1ec89a671994c1f5c5"
+    }
+  },
+  "bin": "Streamer.bot.exe",
+  "shortcuts": [
+    [
+      "Streamer.bot.exe",
+      "Streamer.bot"
+    ]
+  ],
+  "persist": [
+    "data",
+    "backup",
+    "logs",
+    "Streamer.bot.exe.WebView2"
+  ],
+  "notes": "Close Streamer.bot before upgrading and use Scoop for updates. Keep the persisted data folder private.",
+  "checkver": {
+    "url": "https://streamer.bot/api/releases/streamer.bot/latest",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://streamer.bot/api/releases/streamer.bot/$version/download#/Streamer.bot-x64-$version.zip"
+      }
+    },
+    "hash": {
+      "url": "https://streamer.bot/api/releases/streamer.bot/latest",
+      "jsonpath": "$.hash"
+    }
+  }
+}

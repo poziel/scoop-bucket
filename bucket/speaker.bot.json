@@ -1,0 +1,40 @@
+{
+  "version": "0.1.7",
+  "description": "Text-to-speech voices and spoken alerts for live streams.",
+  "homepage": "https://speaker.bot",
+  "license": "Freeware",
+  "architecture": {
+    "64bit": {
+      "url": "https://streamer.bot/api/releases/speaker.bot/0.1.7/download#/Speaker.bot-x64-0.1.7.zip",
+      "hash": "7ba8cb065c43800050c4888b2a4c86eee05c4200bd364022acc81dff9a72074c"
+    }
+  },
+  "bin": "Speaker.bot.exe",
+  "shortcuts": [
+    [
+      "Speaker.bot.exe",
+      "Speaker.bot"
+    ]
+  ],
+  "persist": [
+    "data",
+    "backup",
+    "logs"
+  ],
+  "notes": "Close Speaker.bot before upgrading and use Scoop for updates. Keep the persisted data folder private.",
+  "checkver": {
+    "url": "https://streamer.bot/api/releases/speaker.bot/latest",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://streamer.bot/api/releases/speaker.bot/$version/download#/Speaker.bot-x64-$version.zip"
+      }
+    },
+    "hash": {
+      "url": "https://streamer.bot/api/releases/speaker.bot/latest",
+      "jsonpath": "$.hash"
+    }
+  }
+}
