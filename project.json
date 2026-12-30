@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "Pøziel’s Scoop bucket",
+  "slug": "scoop-bucket",
+  "description": "A Scoop bucket for portable Windows x64 apps with automatic manifest updates and SHA-256 verification.",
+  "topics": [
+    "scoop",
+    "scoop-bucket",
+    "windows",
+    "portable-apps",
+    "powershell",
+    "github-actions"
+  ]
+}
