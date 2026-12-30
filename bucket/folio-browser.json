@@ -1,0 +1,46 @@
+{
+  "version": "0.5.4b",
+  "description": "Firefox-based browser with sidebar tabs, spaces and built-in ad blocking. Beta channel.",
+  "homepage": "https://github.com/folio-browser/desktop",
+  "license": "MPL-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/folio-browser/desktop/releases/download/v0.5.4b/Folio-Setup.exe#/dl.7z",
+      "hash": "792468fbc009c0938c4a15c98db51bae630653dc33f4960c2ba8b20c910e3202"
+    }
+  },
+  "extract_dir": "core",
+  "pre_install": [
+    "$path = Join-Path $dir 'distribution\\policies.json'",
+    "$config = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json",
+    "$config.policies | Add-Member -NotePropertyName DisableAppUpdate -NotePropertyValue $true -Force",
+    "$config | ConvertTo-Json -Depth 50 | Set-Content -LiteralPath $path -Encoding UTF8"
+  ],
+  "bin": [
+    [
+      "folio.exe",
+      "folio",
+      "-profile \"$persist_dir\\profile\""
+    ]
+  ],
+  "shortcuts": [
+    [
+      "folio.exe",
+      "Folio Browser",
+      "-profile \"$persist_dir\\profile\""
+    ]
+  ],
+  "persist": "profile",
+  "notes": "Use the Folio Browser shortcut or folio command for the Scoop profile. Close Folio before updating via Scoop.",
+  "checkver": {
+    "url": "https://api.github.com/repos/folio-browser/desktop/releases?per_page=30",
+    "regex": "\"tag_name\"\\s*:\\s*\"v(\\d+\\.\\d+(?:\\.\\d+)?b)\""
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/folio-browser/desktop/releases/download/v$version/Folio-Setup.exe#/dl.7z"
+      }
+    }
+  }
+}

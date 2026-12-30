@@ -3,6 +3,7 @@
 param([switch]$Update, [switch]$Verify)
 
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot/release-version.ps1"
 $headers = @{ Accept = 'application/vnd.github+json' }
 if ($env:GITHUB_TOKEN) { $headers.Authorization = "Bearer $env:GITHUB_TOKEN" }
 
@@ -20,6 +21,16 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
             $release.name -ine "$repo-x64-$version" -or $release.hash -notmatch '^[a-f0-9]{64}$') {
             throw "Unexpected stable release metadata for $repo"
         }
+    } elseif ($file.BaseName -eq 'folio-browser') {
+        # Folio publishes beta tags alongside unrelated Firefox engine versions.
+        $repo = 'folio-browser/desktop'
+        $releases = Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=30" -Headers $headers
+        $release = $releases | Where-Object {
+            !$_.draft -and $_.prerelease -and $_.tag_name -cmatch '^v\d+\.\d+(?:\.\d+)?b$' -and
+            $_.assets.name -ccontains 'Folio-Setup.exe'
+        } | Sort-Object { Get-ReleaseVersion 'folio-browser' $_.tag_name.Substring(1) } -Descending | Select-Object -First 1
+        if (!$release) { throw 'No published Folio Windows beta found' }
+        $version = $release.tag_name.Substring(1)
     } else {
         $repo = $manifest.homepage -replace '^https://github.com/', ''
         if ($repo -notmatch '^[\w.-]+/[\w.-]+$') { throw "Invalid repository $repo" }
@@ -27,9 +38,11 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
         if ($release.tag_name -notmatch '^v?(\d+(?:\.\d+){1,3})$') { throw "Unexpected tag for $repo" }
         $version = $Matches[1]
     }
-    $changed = [version]$version -gt [version]$manifest.version
+    $candidate = Get-ReleaseVersion $file.BaseName $version
+    $installed = Get-ReleaseVersion $file.BaseName $manifest.version
+    $changed = $candidate -gt $installed
     Write-Host "$repo $($manifest.version) -> $version"
-    if ([version]$version -lt [version]$manifest.version) { throw "Refusing downgrade for $repo" }
+    if ($candidate -lt $installed) { throw "Refusing downgrade for $repo" }
 
     $url = $manifest.autoupdate.architecture.'64bit'.url.Replace('$version', $version)
     $download = $url.Split('#')[0]
@@ -55,6 +68,13 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
     try {
         Invoke-WebRequest $download -OutFile $temp.FullName
         if ((Get-FileHash $temp.FullName).Hash -ne $hash) { throw "Checksum mismatch for $repo" }
+        if ($file.BaseName -eq 'folio-browser') {
+            $listing = 7z l -slt -t7z $temp.FullName
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect Folio archive' }
+            foreach ($target in 'core\folio.exe', 'core\distribution\policies.json') {
+                if ($listing -notcontains "Path = $target") { throw "Missing $target in Folio archive" }
+            }
+        }
         if ($url.EndsWith('.zip')) {
             $zip = [IO.Compression.ZipFile]::OpenRead($temp.FullName)
             try {

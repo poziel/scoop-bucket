@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Check stable releases and verify downloads
+      - name: Check releases and verify downloads
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -26,6 +26,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
+          . ./bin/release-version.ps1
           $paths = git diff --name-only --diff-filter=M HEAD -- 'bucket/*.json'
           if (!$paths) { exit 0 }
 
@@ -35,7 +36,8 @@ jobs:
               $previous = git show "HEAD:$path" | ConvertFrom-Json
               $current = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
               $name = if ($current.shortcuts) { $current.shortcuts[0][1] } else { [IO.Path]::GetFileNameWithoutExtension($path) }
-              if ([version]$current.version -le [version]$previous.version) {
+              $package = [IO.Path]::GetFileNameWithoutExtension($path)
+              if ((Get-ReleaseVersion $package $current.version) -le (Get-ReleaseVersion $package $previous.version)) {
                   throw "Expected a newer version for $path"
               }
               git commit --only -m "$($name.ToLowerInvariant()): update from $($previous.version) to $($current.version)" -- $path
