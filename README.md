@@ -32,7 +32,7 @@ scoop update *
 
 ## Maintain the bucket
 
-The **Update bucket** GitHub Actions workflow checks stable releases every four hours and can also run manually. It needs permission to push to the default branch. It uses the built-in GitHub token. After all checks pass, it creates a separate commit for each updated manifest and pushes them together. An example commit is `HatchZip; update from 0.2.0 to 0.2.1`. Running Scoop on your PC installs the updates.
+The **Update bucket** GitHub Actions workflow checks stable releases every four hours and can also run manually. It needs permission to push to the default branch. It uses the built-in GitHub token. After all checks pass, it creates a separate commit for each updated manifest and pushes them together. An example commit is `hatchzip: update from 0.2.0 to 0.2.1`. Running Scoop on your PC installs the updates.
 
 Run these commands from the repository root in PowerShell 7.2 or newer.
 

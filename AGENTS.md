@@ -8,4 +8,4 @@
 
 - Keep the Update bucket workflow on a four-hour schedule at minute 17 UTC. Preserve manual dispatch.
 - Verify all downloads and manifest changes before publishing. Create one commit per updated app and push the commits together. Skip publication when nothing changed.
-- Automated release commits use the app’s display name, a literal semicolon and both versions. For example, `HatchZip; update from 0.2.0 to 0.2.1`. Use the package identifier when no shortcut is defined.
+- Automated release commits use the app’s lowercase display name, a colon and both versions. For example, `hatchzip: update from 0.2.0 to 0.2.1`. Use the package identifier when no shortcut is defined.

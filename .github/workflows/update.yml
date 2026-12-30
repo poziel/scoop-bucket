@@ -38,6 +38,6 @@ jobs:
               if ([version]$current.version -le [version]$previous.version) {
                   throw "Expected a newer version for $path"
               }
-              git commit --only -m "$name; update from $($previous.version) to $($current.version)" -- $path
+              git commit --only -m "$($name.ToLowerInvariant()): update from $($previous.version) to $($current.version)" -- $path
           }
           git push
