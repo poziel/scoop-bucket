@@ -11,7 +11,7 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
     $repo = $manifest.homepage -replace '^https://github.com/', ''
     if ($repo -notmatch '^[\w.-]+/[\w.-]+$') { throw "Invalid repository $repo" }
     $release = Invoke-RestMethod "https://api.github.com/repos/$repo/releases/latest" -Headers $headers
-    if ($release.tag_name -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Unexpected tag for $repo" }
+    if ($release.tag_name -notmatch '^v?(\d+(?:\.\d+){1,3})$') { throw "Unexpected tag for $repo" }
     $version = $Matches[1]
     $changed = [version]$version -gt [version]$manifest.version
     Write-Host "$repo $($manifest.version) -> $version"
@@ -37,13 +37,14 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
         if ($download.EndsWith('.zip')) {
             $zip = [IO.Compression.ZipFile]::OpenRead($temp.FullName)
             try {
+                $prefix = if ($manifest.extract_dir) { $manifest.extract_dir.TrimEnd('/') + '/' } else { '' }
                 $targets = @($manifest.shortcuts | ForEach-Object { $_[0] })
                 foreach ($bin in $manifest.bin) {
                     $targets += ($bin -is [string] ? $bin : $bin[0])
                 }
                 if ($manifest.persist -eq 'data') { $targets += 'portable.txt' }
                 foreach ($target in $targets) {
-                    if (!$zip.GetEntry($target)) { throw "Missing $target in $download" }
+                    if (!$zip.GetEntry($prefix + $target)) { throw "Missing $target in $download" }
                 }
             } finally { $zip.Dispose() }
         }

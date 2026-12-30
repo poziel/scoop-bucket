@@ -5,6 +5,7 @@ Portable Windows x64 apps for [Scoop](https://scoop.sh). Each app gets a Start M
 ```powershell
 scoop bucket add poziel https://github.com/poziel/scoop-bucket
 scoop install poziel/prism-download-manager poziel/hatchzip poziel/sonora poziel/argus
+scoop install poziel/launchme poziel/miclocktray poziel/pingtracer
 ```
 
 | App | Commands | Notes |
@@ -13,6 +14,9 @@ scoop install poziel/prism-download-manager poziel/hatchzip poziel/sonora poziel
 | [HatchZip](https://github.com/xevrion/hatchzip) | `hatchzip-gui`, `hatchzip`, `hz` | The shortcut launches the GUI. Both CLI commands use the bundled extractor. |
 | [Sonora](https://github.com/sonorahq/sonora) | `sonora` | Standalone music streaming client. |
 | [Argus](https://github.com/Ray-lea/Argus) | `argus` | Standalone Windows task manager. |
+| [LaunchMe](https://github.com/uxandai/launchme) | `launchme` | Game launcher. Uses `%LOCALAPPDATA%\Launchme` by default. |
+| [MicLockTray](https://github.com/dillacorn/MicLockTray) | `miclocktray` | Locks microphone volume from the system tray. |
+| [PingTracer](https://github.com/bp2008/pingtracer) | `pingtracer` | Graphs latency and packet loss along a route. |
 
 ## Update installed apps
 
@@ -35,4 +39,4 @@ Run these commands from the repository root in PowerShell 7.2 or newer.
 ./bin/checkver.ps1 -Update   # Verify and write newer versions
 ```
 
-The script expects GitHub homepages, stable vX.Y.Z tags and a single x64 asset per app. It compares each new download with GitHub’s SHA256 digest and checks ZIP launch targets before writing a manifest. If an asset disappears, its checksum changes at the same version or a check fails, the workflow stops before committing. Review the failed run and adjust the relevant manifest before rerunning.
+The script expects GitHub homepages, stable numeric tags with two to four components and an optional v prefix and a single x64 asset per app. It compares each new download with GitHub’s SHA256 digest and checks ZIP launch targets before writing a manifest. If an asset disappears, its checksum changes at the same version or a check fails, the workflow stops before committing. Review the failed run and adjust the relevant manifest before rerunning.

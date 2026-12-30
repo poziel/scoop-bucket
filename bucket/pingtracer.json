@@ -1,0 +1,27 @@
+{
+  "version": "2.2.1",
+  "description": "Monitor network latency and packet loss along a route.",
+  "homepage": "https://github.com/bp2008/pingtracer",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/bp2008/pingtracer/releases/download/2.2.1/PingTracer.2.2.1.zip",
+      "hash": "828248816ba76d7a81853d735358166faf4f3beb03b567f27ad09de66357969e"
+    }
+  },
+  "bin": "PingTracer.exe",
+  "shortcuts": [
+    [
+      "PingTracer.exe",
+      "PingTracer"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/bp2008/pingtracer/releases/download/$version/PingTracer.$version.zip"
+      }
+    }
+  }
+}

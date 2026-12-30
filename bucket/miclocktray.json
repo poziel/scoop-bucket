@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "description": "System tray utility to keep microphone volume at a chosen level.",
+  "homepage": "https://github.com/dillacorn/MicLockTray",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/dillacorn/MicLockTray/releases/download/v2.0/MicLockTray.exe",
+      "hash": "ad21875800cb5a8081f9b810b2b54adffce08b66d1eba0fe8d15d8a81544cf9c"
+    }
+  },
+  "bin": "MicLockTray.exe",
+  "shortcuts": [
+    [
+      "MicLockTray.exe",
+      "MicLockTray"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/dillacorn/MicLockTray/releases/download/v$version/MicLockTray.exe"
+      }
+    }
+  }
+}
