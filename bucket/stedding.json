@@ -1,0 +1,41 @@
+{
+  "version": "0.8.1",
+  "description": "Chromium browser with vertical tabs, spaces and a command bar.",
+  "homepage": "https://github.com/ysalitrynskyi/stedding-browser",
+  "license": "BSD-3-Clause",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/ysalitrynskyi/stedding-browser/releases/download/v0.8.1/Stedding-0.8.1-win-x64.exe#/payload.bin",
+      "hash": "fc2e97ad8e2f082fdcff2e64b543d5ff863be273a0a1d524f4d5de727c1e9d34"
+    }
+  },
+  "pre_install": [
+    "Expand-7zipArchive -Path \"$dir\\payload.bin\" -DestinationPath $dir -Switches 'chrome.7z' -Removal",
+    "Expand-7zipArchive -Path \"$dir\\chrome.7z\" -DestinationPath $dir -ExtractDir 'Chrome-bin' -Removal",
+    "if (!(Test-Path -LiteralPath \"$dir\\chrome.exe\")) { throw 'Missing Stedding executable' }"
+  ],
+  "bin": [
+    [
+      "chrome.exe",
+      "stedding",
+      "--user-data-dir=\"$persist_dir\\User Data\""
+    ]
+  ],
+  "shortcuts": [
+    [
+      "chrome.exe",
+      "Stedding",
+      "--user-data-dir=\"$persist_dir\\User Data\""
+    ]
+  ],
+  "persist": "User Data",
+  "notes": "Use the Stedding shortcut or stedding command for the Scoop profile. Close the browser before updating with Scoop.",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/ysalitrynskyi/stedding-browser/releases/download/v$version/Stedding-$version-win-x64.exe#/payload.bin"
+      }
+    }
+  }
+}
