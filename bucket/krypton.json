@@ -1,0 +1,41 @@
+{
+  "version": "0.23.4.2",
+  "description": "Chromium browser with vertical tabs, spaces and split views.",
+  "homepage": "https://github.com/perpetus/krypton-windows",
+  "license": "GPL-3.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/perpetus/krypton-windows/releases/download/v0.23.4.2/KryptonUpdate-0.23.4.2-win-x64.7z#/payload.bin",
+      "hash": "355520ed2c628831b237daca636690d9e5cfeeb7de5833d8e2aca022d7d0f153"
+    }
+  },
+  "pre_install": [
+    "Expand-7zipArchive -Path \"$dir\\payload.bin\" -DestinationPath $dir -Switches 'krypton.7z' -Removal",
+    "Expand-7zipArchive -Path \"$dir\\krypton.7z\" -DestinationPath $dir -ExtractDir 'Helium-bin' -Removal",
+    "if (!(Test-Path -LiteralPath \"$dir\\krypton.exe\")) { throw 'Missing Krypton executable' }"
+  ],
+  "bin": [
+    [
+      "krypton.exe",
+      "krypton",
+      "--user-data-dir=\"$persist_dir\\User Data\""
+    ]
+  ],
+  "shortcuts": [
+    [
+      "krypton.exe",
+      "Krypton",
+      "--user-data-dir=\"$persist_dir\\User Data\""
+    ]
+  ],
+  "persist": "User Data",
+  "notes": "Use the Krypton shortcut or krypton command for the Scoop profile. Close the browser before updating with Scoop.",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/perpetus/krypton-windows/releases/download/v$version/KryptonUpdate-$version-win-x64.7z#/payload.bin"
+      }
+    }
+  }
+}
