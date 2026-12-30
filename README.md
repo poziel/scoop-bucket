@@ -7,6 +7,7 @@ scoop bucket add poziel https://github.com/poziel/scoop-bucket
 scoop install poziel/prism-download-manager poziel/hatchzip poziel/sonora poziel/argus
 scoop install poziel/launchme poziel/miclocktray poziel/pingtracer
 scoop install poziel/streamer.bot poziel/speaker.bot
+scoop install poziel/stedding poziel/krypton
 scoop install poziel/folio-browser
 ```
 
@@ -22,6 +23,10 @@ scoop install poziel/folio-browser
 | [Streamer.bot](https://streamer.bot) | `streamer.bot` | Preserves data, backups, logs and WebView2 storage. |
 | [Speaker.bot](https://speaker.bot) | `speaker.bot` | Preserves data, backups and logs. |
 | [Folio Browser](https://github.com/folio-browser/desktop) | `folio` | Windows beta. Use the shortcut or command to open the persistent Scoop profile. |
+| [Stedding](https://stedding.dev/) | `stedding` | Uses the Windows x64 Chromium payload from the installer. |
+| [Krypton](https://krypton.run/) | `krypton` | Uses the Windows x64 update archive. Requires an AVX2-capable CPU. |
+
+Launch each browser from its Scoop shortcut or command so it uses its own profile in `persist\<app>\User Data`. Running the executable directly can select a different profile. Scoop extracts the browser files without running the vendor installers or registering a default browser.
 
 ## Update installed apps
 
@@ -46,4 +51,4 @@ Run these commands from the repository root in PowerShell 7.2 or newer.
 
 Folio Browser follows published Windows prereleases tagged `vX.Yb` or `vX.Y.Zb`. Scoop extracts the browser without running setup and disables in-app updates. Launching `folio.exe` directly bypasses the Scoop profile.
 
-For other GitHub releases, the script expects stable numeric tags with two to four components and an optional v prefix. Streamer.bot and Speaker.bot use the [vendor’s stable releases](https://streamer.bot/downloads). The script compares each x64 download with the source’s SHA-256 digest and checks ZIP launch targets before writing a manifest. If an asset disappears, its checksum changes at the same version or a check fails, the workflow stops before committing. Review the failed run and adjust the relevant manifest before rerunning.
+For other GitHub releases, the script expects stable numeric tags with two to four components and an optional v prefix. Streamer.bot and Speaker.bot use the [vendor’s stable releases](https://streamer.bot/downloads). The script compares each x64 download with the source’s SHA-256 digest and checks launch targets in ZIPs and nested browser archives with PowerShell and 7-Zip before writing a manifest. If an asset disappears, its checksum changes at the same version or a check fails, the workflow stops before committing. Review the failed run and adjust the relevant manifest before rerunning.

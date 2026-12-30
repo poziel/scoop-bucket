@@ -75,6 +75,27 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
                 if ($listing -notcontains "Path = $target") { throw "Missing $target in Folio archive" }
             }
         }
+        # These distributions contain a second archive with the actual browser.
+        $browser = switch ($file.BaseName) {
+            'stedding' { @{ archive = 'chrome.7z'; root = 'Chrome-bin' } }
+            'krypton'  { @{ archive = 'krypton.7z'; root = 'Helium-bin' } }
+        }
+        if ($browser) {
+            $work = New-Item -ItemType Directory -Path "$($temp.FullName).browser"
+            $inner = Join-Path $work.FullName $browser.archive
+            try {
+                & 7z e -y "-o$work" $temp.FullName $browser.archive | Out-Null
+                if ($LASTEXITCODE -or !(Test-Path -LiteralPath $inner)) { throw "Missing $inner in $download" }
+                $paths = & 7z l -ba -slt $inner
+                $exe = $manifest.shortcuts[0][0]
+                if ($LASTEXITCODE -or $paths -notcontains "Path = $($browser.root)\$exe") {
+                    throw "Missing $exe in $download"
+                }
+            } finally {
+                if (Test-Path -LiteralPath $inner) { Remove-Item -LiteralPath $inner }
+                Remove-Item -LiteralPath $work.FullName
+            }
+        }
         if ($url.EndsWith('.zip')) {
             $zip = [IO.Compression.ZipFile]::OpenRead($temp.FullName)
             try {
