@@ -1,12 +1,12 @@
 {
-  "version": "0.23.4.2",
+  "version": "0.23.4.3",
   "description": "Chromium browser with vertical tabs, spaces and split views.",
   "homepage": "https://github.com/perpetus/krypton-windows",
   "license": "GPL-3.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/perpetus/krypton-windows/releases/download/v0.23.4.2/KryptonUpdate-0.23.4.2-win-x64.7z#/payload.bin",
-      "hash": "355520ed2c628831b237daca636690d9e5cfeeb7de5833d8e2aca022d7d0f153"
+      "url": "https://github.com/perpetus/krypton-windows/releases/download/v0.23.4.3/KryptonUpdate-0.23.4.3-win-x64.7z#/payload.bin",
+      "hash": "006a862f11c5fc76c1e01c4a439fef6b58916d3923315f1e530f1fa2d48d04b5"
     }
   },
   "pre_install": [
