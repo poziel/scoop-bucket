@@ -1,12 +1,12 @@
 {
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Game launcher with a controller-friendly interface and library integrations.",
   "homepage": "https://github.com/uxandai/launchme",
   "license": "GPL-3.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/uxandai/launchme/releases/download/v1.6.1/launchme-1.6.1-win64.zip",
-      "hash": "541c6dd0730035bdeced15f314b5c5c4f820d9e7a4507647153ee7ee48cef8db"
+      "url": "https://github.com/uxandai/launchme/releases/download/v1.6.2/launchme-1.6.2-win64.zip",
+      "hash": "d617a1343c1df068e0c1186c05f9cab9bc0af9c4bf4bfb7dea3b18af90e80a1d"
     }
   },
   "extract_dir": "launchme",
