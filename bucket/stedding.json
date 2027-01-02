@@ -1,12 +1,12 @@
 {
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Chromium browser with vertical tabs, spaces and a command bar.",
   "homepage": "https://github.com/ysalitrynskyi/stedding-browser",
   "license": "BSD-3-Clause",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/ysalitrynskyi/stedding-browser/releases/download/v0.8.1/Stedding-0.8.1-win-x64.exe#/payload.bin",
-      "hash": "fc2e97ad8e2f082fdcff2e64b543d5ff863be273a0a1d524f4d5de727c1e9d34"
+      "url": "https://github.com/ysalitrynskyi/stedding-browser/releases/download/v0.8.2/Stedding-0.8.2-win-x64.exe#/payload.bin",
+      "hash": "a6991e179ad5b902cb12bb19dbeee790fc2513282f9a42e72c375c806f106002"
     }
   },
   "pre_install": [
